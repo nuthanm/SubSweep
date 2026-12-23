@@ -22,6 +22,9 @@ describe("SubSweep in a real browser", { concurrency: true }, () => {
       for(let i=0;i<100&&(i<20||moved()<a.length*.9);i++){await new Promise(r=>setTimeout(r,150));over+=pos().filter(t=>t.right>p.left+8&&t.left<p.right-8&&t.bottom>p.top+8&&t.top<p.bottom-8).length}
       return {share:h.height/innerHeight,tiles:a.length,moved:moved(),over,links:document.querySelectorAll(".bu-links a").length,x:[...document.querySelectorAll('.bu-app header button')].filter(b=>b.getClientRects().length).length}`);
     assert.ok(Math.abs(r.share - 0.8) < 0.01, `hero share ${r.share}`);
+    // Linux and Mac have no Bahnschrift, so the headline can be wider and wrap to four lines.
+    const wide = await page.eval(`const root=document.querySelector("#bu-panel");root.style.setProperty("--head","Verdana,'DejaVu Sans'");await new Promise(r=>setTimeout(r,200));const v=document.querySelector(".bu-hero").offsetHeight/innerHeight;root.style.removeProperty("--head");return v`);
+    assert.ok(Math.abs(wide - 0.8) < 0.01, `hero share with a wide font ${wide}`);
     assert.ok(r.tiles >= 15 && r.moved > r.tiles * 0.8, JSON.stringify(r));
     assert.equal(r.over, 0);
     assert.equal(r.links, 4);
