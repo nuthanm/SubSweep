@@ -457,22 +457,68 @@
   startNote.setAttribute("role", "status");
   const pitch = el("div", { className: "bu-pitch" },
     el("p", { className: "bu-brand", textContent: "SubSweep" }),
-    el("h3", { textContent: "Unsubscribe from many YouTube channels at once" }),
-    el("p", { textContent: "YouTube makes you open a menu and confirm for every single channel. SubSweep puts all your subscriptions on one screen: pick the ones you no longer watch, then confirm once." }),
+    el("h3", { textContent: "Clear out the YouTube channels you stopped watching" }),
+    el("p", { textContent: "SubSweep puts all your subscriptions on one screen, you pick the ones you’re done with, and it unsubscribes from them for you." }),
     startBtn, startNote);
   const hero = el("div", { className: "bu-hero" }, pitch);
+  const text = (tag, textContent) => el(tag, { textContent });
   const outLink = (textContent, href) => el("a", { textContent, href, target: "_blank", rel: "noopener" });
+  const jump = (label, section) => button(label, () => section.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }), "bu-jump");
   const pauseBtn = button("Pause motion", () => {
     motionPaused = !motionPaused;
     field.pause(motionPaused);
     pauseBtn.textContent = motionPaused ? "Resume motion" : "Pause motion";
   }, "bu-pause");
+
+  // The same explanations as the website, below the first screen
+  const amount = el("input", { type: "range", min: 5, max: 400, step: 5, value: 120, oninput: () => compare() });
+  amount.setAttribute("aria-label", "Channels you want to drop");
+  const amountOut = el("output"), handOut = el("b"), oursOut = el("b");
+  const handDots = el("canvas"), oursDots = el("canvas");
+  handDots.setAttribute("aria-hidden", "true");
+  oursDots.setAttribute("aria-hidden", "true");
+  function compare() {
+    const n = Number(amount.value);
+    amountOut.textContent = n;
+    handOut.textContent = (n * 3).toLocaleString("en");
+    oursOut.textContent = (n + 3).toLocaleString("en");
+    if (!handDots.clientWidth) return;
+    const cell = innerWidth < 700 ? 9 : 15;
+    SubSweepField.dots(handDots, n * 3, getComputedStyle(handOut).color, cell);
+    SubSweepField.dots(oursDots, n + 3, getComputedStyle(oursOut).color, cell);
+  }
+  const saves = el("section", { className: "bu-saves" },
+    text("h3", "Where it saves you"),
+    text("p", "YouTube asks for three clicks per channel: Subscribed, Unsubscribe, then confirm. With SubSweep it’s one click to pick a channel, and the confirming happens once."),
+    el("div", { className: "bu-slider" }, text("span", "Channels you want to drop"), amountOut, amount),
+    el("div", { className: "bu-versus" },
+      el("div", {}, handOut, text("span", "clicks by hand"), handDots),
+      el("div", {}, oursOut, text("span", "clicks with SubSweep"), oursDots)));
+  const halfway = el("section", { className: "bu-halfway" },
+    text("h3", "Why it may stop halfway"),
+    text("p", "On a long run, YouTube can suddenly stop responding to the unsubscribe button. It’s most likely a limit on how many channels you can leave in a short time. YouTube doesn’t publish a number, so we can’t tell you when it will happen."),
+    el("div", { className: "bu-two" },
+      el("div", {}, text("h4", "What SubSweep does"), text("p", "After three failures in a row it pauses and tells you. Channels already removed stay removed, and the rest wait in your pile.")),
+      el("div", {}, text("h4", "What you do"), text("p", "Leave the tab open, wait a few minutes, then click Try again. If it pauses again, wait longer. Smaller batches may help."))));
+  const know = el("section", { className: "bu-know" },
+    text("h3", "Know this before you start"),
+    el("ul", {}, ...[
+      ["Nothing leaves without your yes.", " Picking only fills the pile. A list of your picks is saved to your computer before anything is removed."],
+      ["YouTube must be set to English,", " because SubSweep looks for the words on the buttons."],
+      ["It clicks YouTube’s own buttons for you.", " YouTube’s terms restrict automated access without permission, so using it is your call."],
+      ["Subscribing again is manual.", " The saved list has the links, but notification settings are not kept."],
+    ].map(([strong, rest]) => el("li", {}, text("strong", strong), rest))),
+    button("Load my channels", () => { start.scrollTop = 0; loadAll(); }, "bu-primary"));
   const links = el("nav", { className: "bu-links" },
-    el("p", { textContent: "Set YouTube to English, and try one channel first. YouTube may pause long runs; you can carry on after a few minutes. Not affiliated with YouTube or Google." }),
-    el("div", {}, outLink("How it works", SITE + "#see"), outLink("Source code", REPO),
-      outLink("Privacy", SITE + "privacy.html"), outLink("Report a problem", REPO + "/issues"), pauseBtn));
+    el("p", { textContent: "Try one channel first. Not affiliated with YouTube or Google." }),
+    el("div", {}, jump("What it saves", saves), jump("Why it may stop", halfway), outLink("How it works", SITE + "#see"),
+      outLink("Source code", REPO), outLink("Privacy", SITE + "privacy.html"), outLink("Report a problem", REPO + "/issues"),
+      button("Back to YouTube", () => setOpen(false), "bu-jump"), pauseBtn));
   links.setAttribute("aria-label", "SubSweep links");
-  const start = el("div", { className: "bu-start" }, hero, links);
+  const start = el("div", { className: "bu-start" }, el("div", { className: "bu-first" }, hero, links), saves, halfway, know);
+  new ResizeObserver(() => compare()).observe(saves);
+  let heroVisible = true;
+  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncField(); }).observe(hero);
 
   // The start screen's drifting tiles use the channels YouTube has already put on this page.
   let motionPaused = false;
@@ -486,7 +532,7 @@
   const field = SubSweepField.create(hero, { items: pageChannels(), avoid: pitch });
   let fieldOn = false;
   function syncField() {
-    const on = isOpen && !panel.hidden && !channels.size;
+    const on = isOpen && !panel.hidden && !channels.size && heroVisible;
     if (on === fieldOn) return;
     fieldOn = on;
     if (!on) return field.stop();
@@ -758,7 +804,7 @@
     launcher.hidden = open;
     document.documentElement.classList.toggle("bu-open", open && !panel.hidden);
     syncField();
-    if (focus) (open ? closeBtn : launcher).focus({ preventScroll: true });
+    if (focus) (!open ? launcher : channels.size ? closeBtn : startBtn).focus({ preventScroll: true });
   }
 
   // Keep typing here from triggering YouTube's own keyboard shortcuts.

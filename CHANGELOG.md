@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- The start screen now has the same content as the website: what SubSweep saves you, why a run may stop halfway, and what to know first
+- Removed the close icon from the start screen; use Back to YouTube instead
+
 ## 1.0.1
 
 - When YouTube stops responding, SubSweep now shows a clear "Paused" message with the likely reason, how many channels are left and a Try again button

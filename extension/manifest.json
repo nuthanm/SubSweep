@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SubSweep: bulk unsubscribe for YouTube",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "See all your YouTube subscriptions on one screen, pick the channels you no longer watch, and unsubscribe from them together.",
   "action": {
     "default_title": "Open SubSweep"

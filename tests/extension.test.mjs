@@ -20,11 +20,18 @@ describe("SubSweep in a real browser", { concurrency: true }, () => {
       const pos=()=>[...document.querySelectorAll(".ss-tile")].map(t=>t.getBoundingClientRect());
       const a=pos();let over=0;const moved=()=>pos().filter((t,i)=>Math.hypot(t.x-a[i].x,t.y-a[i].y)>5).length;
       for(let i=0;i<100&&(i<20||moved()<a.length*.9);i++){await new Promise(r=>setTimeout(r,150));over+=pos().filter(t=>t.right>p.left+8&&t.left<p.right-8&&t.bottom>p.top+8&&t.top<p.bottom-8).length}
-      return {share:h.height/innerHeight,tiles:a.length,moved:moved(),over,links:document.querySelectorAll(".bu-links a").length}`);
+      return {share:h.height/innerHeight,tiles:a.length,moved:moved(),over,links:document.querySelectorAll(".bu-links a").length,x:[...document.querySelectorAll('.bu-app header button')].filter(b=>b.getClientRects().length).length}`);
     assert.ok(Math.abs(r.share - 0.8) < 0.01, `hero share ${r.share}`);
     assert.ok(r.tiles >= 15 && r.moved > r.tiles * 0.8, JSON.stringify(r));
     assert.equal(r.over, 0);
     assert.equal(r.links, 4);
+    assert.equal(r.x, 0, "no close icon on the start screen");
+    const counts = await page.eval(`const s=document.querySelector(".bu-slider input");s.value=200;s.dispatchEvent(new Event("input"));return [...document.querySelectorAll(".bu-versus b")].map(b=>b.textContent)`);
+    assert.deepEqual(counts, ["600", "203"]);
+    await page.click("Back to YouTube");
+    await page.until(`getComputedStyle(document.querySelector(".bu-app")).visibility==="hidden"`);
+    await page.click("Open SubSweep");
+    await page.until(`getComputedStyle(document.querySelector(".bu-app")).visibility==="visible"`);
     assert.deepEqual(page.errors, []);
   });
 

@@ -1,5 +1,5 @@
 // Channel tiles that drift at random and flow around the text placed on top of them.
-// Shared by the extension's start screen and the website (npm run sync copies it to docs/).
+// Also draws the click-comparison dots. Shared by the extension's start screen and the website (npm run sync copies it to docs/).
 (() => {
   "use strict";
   const TILE_W = 124, TILE_H = 132;
@@ -142,5 +142,25 @@
       setItems(next) { items = next; tiles.forEach((t) => fill(t, items[t.item % items.length])); },
     };
   }
-  globalThis.SubSweepField = { create, reduced };
+  // One dot per click. Both charts share one dot size, so their areas compare fairly.
+  function dots(canvas, count, color, cell) {
+    const width = canvas.clientWidth, ratio = devicePixelRatio || 1;
+    const columns = Math.max(1, Math.floor(width / cell));
+    const height = Math.ceil(count / columns) * cell;
+    canvas.style.height = `${height}px`;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(ratio, ratio);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < count; i++) {
+      const x = (i % columns) * cell + cell / 2, y = Math.floor(i / columns) * cell + cell / 2;
+      ctx.moveTo(x + cell * 0.36, y);
+      ctx.arc(x, y, cell * 0.36, 0, 7);
+    }
+    ctx.fill();
+  }
+
+  globalThis.SubSweepField = { create, reduced, dots };
 })();
