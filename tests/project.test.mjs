@@ -32,3 +32,14 @@ it("local links point to real files", () => {
     }
   }
 });
+it("shared links have a full preview card", () => {
+  const png = readFileSync(path.join(root, "docs/assets/share.png"));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  assert.ok(png.length < 300_000, "WhatsApp may skip large pictures");
+  for (const file of ["docs/index.html", "docs/privacy.html"]) {
+    const html = read(file);
+    for (const tag of ["og:type", "og:site_name", "og:url", "og:title", "og:description", "og:image:width", "og:image:height", "og:image:alt", "twitter:title", "twitter:description"]) assert.match(html, new RegExp(`"${tag}" content="[^"]+"`), `${file}: ${tag}`);
+    for (const tag of ["og:image", "twitter:image"]) assert.match(html, new RegExp(`"${tag}" content="https://nuthanm.github.io/SubSweep/assets/share.png\\?v=\\d+"`), `${file}: ${tag}`);
+    assert.match(html, /"twitter:card" content="summary_large_image"/);
+  }
+});

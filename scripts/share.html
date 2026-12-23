@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SubSweep share card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=block">
+<link rel="stylesheet" href="../docs/field.css">
+<style>
+* { box-sizing:border-box; margin:0; }
+body { position:relative; width:1200px; height:630px; overflow:hidden; background:#ffcf26; color:#17140a; font-family:Archivo,Arial,sans-serif; }
+main { position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; text-align:center; }
+.brand { display:flex; align-items:center; gap:14px; font-size:38px; font-weight:800; }
+h1 { font-size:98px; font-stretch:68%; font-weight:850; line-height:.92; letter-spacing:-.012em; word-spacing:.07em; }
+.sub { font-size:30px; font-weight:600; color:#4a3f12; }
+</style>
+<div class="ss-field"></div>
+<main>
+  <p class="brand"><img src="../docs/assets/icon.png" alt="" width="56" height="56">SubSweep</p>
+  <h1>Clear out YouTube<br>channels you<br>stopped watching</h1>
+  <p class="sub">Free Chrome extension</p>
+</main>
+<script src="../docs/art.js"></script>
+<script>
+// x, y, tilt, size, channel
+for (const [x, y, tilt, size, i] of [[105, 95, -8, 1.3, 1], [95, 335, -5, 1.25, 12], [195, 560, 7, 1.3, 5], [1085, 85, 7, 1.25, 7], [1105, 325, 5, 1.3, 9], [1010, 560, -7, 1.3, 11]]) {
+  const tile = document.createElement("div");
+  tile.className = "ss-tile";
+  tile.style.transform = `translate(${x}px,${y}px) rotate(${tilt}deg) scale(${size})`;
+  tile.innerHTML = `<span class="ss-face"><img alt="" src="${SubSweepArt.avatar(i)}"></span><span>${SubSweepArt.name(i)}</span><span class="ss-sub">Subscribed</span>`;
+  document.querySelector(".ss-field").append(tile);
+}
+</script>
