@@ -13,4 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm test
+      - name: Run tests
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test.log
+      - name: Show what failed
+        if: failure()
+        run: grep -E "✖|not ok|Error|error:" test.log | head -10 | sed "s/^ */::error::/"
