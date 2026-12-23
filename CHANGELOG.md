@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Ready for the Chrome Web Store: icon with the clear space Google asks for, and the ™ after YouTube in the name
+- The start screen says what SubSweep reads before you load your channels
+
 ## 1.0.2
 
 - The start screen now has the same content as the website: what SubSweep saves you, why a run may stop halfway, and what to know first

@@ -43,3 +43,13 @@ it("shared links have a full preview card", () => {
     assert.match(html, /"twitter:card" content="summary_large_image"/);
   }
 });
+it("meets the Chrome Web Store limits", () => {
+  assert.ok(manifest.name.length <= 75, "name");
+  assert.ok(manifest.description.length <= 132, "description");
+  const size = (file) => { const png = readFileSync(path.join(root, file)); return `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`; };
+  assert.equal(size("extension/icons/icon128.png"), "128x128");
+  for (const name of ["1-start", "2-pick", "3-review", "4-progress", "5-paused"]) assert.equal(size(`store/screenshot-${name}.png`), "1280x800", name);
+  assert.equal(size("store/promo-small-440x280.png"), "440x280");
+  assert.equal(size("store/promo-marquee-1400x560.png"), "1400x560");
+  assert.ok(read("store/guide.html").includes(`dist/subsweep-${manifest.version}.zip`), "guide names the current package");
+});

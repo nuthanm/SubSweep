@@ -18,6 +18,10 @@ icon = Image.new("RGBA", (S, S))
 ImageDraw.Draw(icon).rounded_rectangle((0, 0, S - 1, S - 1), 230, fill="#ffcf26")
 icon.alpha_composite(tile("#17140a", 9, (385, 375), 430))
 icon.alpha_composite(tile("#b8122f", -13, (610, 620), 530, "#ffffff"))
-for size in (16, 48, 128):
+for size in (16, 48):
     icon.resize((size, size), Image.LANCZOS).save(ROOT / f"extension/icons/icon{size}.png")
+# The Chrome Web Store wants 96 px artwork with 16 px of clear space around it
+store = Image.new("RGBA", (128, 128))
+store.alpha_composite(icon.resize((96, 96), Image.LANCZOS), (16, 16))
+store.save(ROOT / "extension/icons/icon128.png")
 icon.resize((256, 256), Image.LANCZOS).save(ROOT / "docs/assets/icon.png")

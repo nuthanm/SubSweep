@@ -135,12 +135,15 @@ npm test
 | `npm start` | Serves the website at `localhost:4174` and the fake page at `/feed/channels` |
 | `npm run sync` | Copies the moving-tiles code from `extension/` to `docs/` |
 | `npm run screenshots` | Retakes the pictures in `docs/assets/` |
+| `npm run share` | Redraws the link preview picture |
+| `npm run store` | Makes the Chrome Web Store pictures and upload package (needs Python with Pillow) |
 
 ```
 SubSweep/
 ├── extension/   the extension (load this folder)
 ├── docs/        the website (GitHub Pages)
 ├── tests/       tests and the fake subscriptions page
+├── store/       Chrome Web Store pictures and publishing guide
 └── scripts/     icons, screenshots, sync
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "subsweep",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -8,7 +8,8 @@
     "sync": "node scripts/sync.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "screenshots": "node scripts/screenshots.mjs",
-    "share": "node scripts/share.mjs"
+    "share": "node scripts/share.mjs",
+    "store": "node scripts/store.mjs && python scripts/store.py"
   },
   "engines": { "node": ">=22" }
 }

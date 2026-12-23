@@ -746,7 +746,7 @@
     drawer.classList.toggle("bu-reviewing", Boolean(review));
     search.hidden = refreshBtn.hidden = saveBtn.hidden = filters.hidden = main.hidden = pile.hidden = !hasAny;
     start.hidden = hasAny;
-    startNote.textContent = message || "Nothing is unsubscribed until you confirm.";
+    startNote.textContent = message || "SubSweep reads your channel list on this page and keeps it on your computer. Nothing is unsubscribed until you confirm.";
     syncField();
     startBtn.disabled = busy;
     startBtn.textContent = phase === "loading" ? "Loading…" : "Load my channels";

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish SubSweep on the Chrome Web Store</title>
+<link rel="icon" href="../docs/assets/icon.png">
+<style>
+:root { --ink:#17140a; --soft:#5d5640; --line:#ddd5bd; --yellow:#ffcf26; --red:#b8122f; color-scheme:light; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font:17px/1.6 "Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#fffdf6; }
+header { background:var(--yellow); padding:48px max(24px,calc(50vw - 460px)); }
+h1 { font-size:clamp(32px,5vw,52px); line-height:1.05; margin:0 0 12px; letter-spacing:-.02em; }
+header p { margin:0; max-width:60ch; font-size:19px; }
+main { max-width:968px; margin:0 auto; padding:24px 24px 96px; }
+section { padding:44px 0; border-bottom:1px solid var(--line); }
+section:last-child { border:0; }
+h2 { font-size:30px; line-height:1.2; margin:0 0 12px; }
+h3 { font-size:19px; margin:30px 0 6px; }
+p, li { max-width:70ch; }
+li { margin:6px 0; }
+a { color:#0b57b8; }
+code { background:#f1ead4; padding:.1em .35em; border-radius:5px; font-size:.92em; }
+img { display:block; max-width:100%; height:auto; border-radius:10px; }
+.wide { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin:14px 0; }
+th, td { text-align:left; vertical-align:top; padding:10px 14px 10px 0; border-bottom:1px solid var(--line); }
+.answer { margin:8px 0 18px; border:1px solid var(--line); border-radius:12px; background:#fff; padding:14px 16px; }
+.answer pre { margin:0 0 10px; white-space:pre-wrap; font:16px/1.55 "Segoe UI",Roboto,Arial,sans-serif; overflow-wrap:anywhere; }
+button { font:600 15px "Segoe UI",Roboto,Arial,sans-serif; min-height:40px; padding:0 18px; border:0; border-radius:10px; background:var(--ink); color:var(--yellow); cursor:pointer; }
+button:hover { background:#3a3420; }
+:focus-visible { outline:3px solid #0b57b8; outline-offset:3px; }
+.warn { background:#fdeaed; border-radius:12px; padding:16px 20px; }
+.warn h3 { margin-top:0; }
+figure { margin:18px 0; }
+figcaption { color:var(--soft); font-size:15px; margin-top:8px; }
+.google img { border:1px solid var(--line); max-height:460px; width:auto; background:#fff; }
+.shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; }
+.shots figure { margin:0; }
+.shots img { border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Publish SubSweep on the Chrome Web Store</h1>
+  <p>Follow the steps from top to bottom. Every text the form asks for is here with a Copy button, and every picture is in this folder.</p>
+</header>
+<main>
+<section>
+  <h2>What you need</h2>
+  <div class="wide"><table>
+    <tr><th>Item</th><th>Needed?</th><th>Where it is</th></tr>
+    <tr><td>Google account with 2-Step Verification</td><td>Yes</td><td><a href="https://myaccount.google.com/signinoptions/two-step-verification">Turn it on</a></td></tr>
+    <tr><td>One-time registration fee</td><td>Yes</td><td>You pay it in step 1. It has long been US$5; the page shows the current amount.</td></tr>
+    <tr><td>Upload package (ZIP)</td><td>Yes</td><td><code>dist/subsweep-1.0.3.zip</code></td></tr>
+    <tr><td>Store icon, 128×128</td><td>Yes</td><td><code>extension/icons/icon128.png</code></td></tr>
+    <tr><td>Screenshots, 1280×800</td><td>At least 1, up to 5</td><td>5 in this folder</td></tr>
+    <tr><td>Privacy policy link</td><td>Yes</td><td><a href="https://nuthanm.github.io/SubSweep/privacy.html">Your privacy page</a></td></tr>
+    <tr><td>Small promo tile, 440×280</td><td>Optional, but Google ranks items without it lower</td><td><code>promo-small-440x280.png</code></td></tr>
+    <tr><td>Marquee tile, 1400×560</td><td>Optional</td><td><code>promo-marquee-1400x560.png</code></td></tr>
+    <tr><td>Promo video</td><td>Optional</td><td>Must be a YouTube link. The form does not list GIFs as an accepted format.</td></tr>
+  </table></div>
+  <div class="warn">
+    <h3>Know this before you pay</h3>
+    <p>YouTube’s <a href="https://www.youtube.com/static?template=terms">terms</a> don’t allow automated access without its written permission, and Google runs both YouTube and this store. Reviewers could reject SubSweep or remove it later. The texts below are honest about what it does, which is safer than hiding it. If it is rejected, people can still install it from your website.</p>
+  </div>
+</section>
+
+<section>
+  <h2>1. Create your developer account</h2>
+  <ol>
+    <li>Choose the Google account carefully. <strong>Its email can’t be changed later.</strong> Use a personal account you check often, not a work one.</li>
+    <li>Open the <a href="https://chrome.google.com/webstore/devconsole">Developer Dashboard</a>, accept the agreement and pay the fee.</li>
+    <li>Open <strong>Account</strong> in the left menu. Fill in a publisher name, then add and verify a contact email. People will see both on your store page.</li>
+    <li>If it asks for trader status, answer for yourself. The EU definition of a trader is someone acting for their trade, business or profession. A free hobby project is usually non-trader.</li>
+  </ol>
+  <figure class="google"><img src="https://developer.chrome.com/static/docs/webstore/set-up-account/image/chrome-web-store-account-f0974b199c5e3.png" alt="Account page in the Developer Dashboard"><figcaption>The Account page. Google’s guides: <a href="https://developer.chrome.com/docs/webstore/register">register</a>, <a href="https://developer.chrome.com/docs/webstore/set-up-account">set up the account</a>, <a href="https://developer.chrome.com/docs/webstore/program-policies/trader-disclosure">trader status</a>.</figcaption></figure>
+</section>
+
+<section>
+  <h2>2. Upload the package</h2>
+  <ol>
+    <li>Click <strong>Add new item</strong>.</li>
+    <li>Choose <code>dist/subsweep-1.0.3.zip</code> and upload it.</li>
+  </ol>
+  <p>The name, short description and version come from inside the package, so you don’t type them:</p>
+  <ul>
+    <li><strong>Name:</strong> SubSweep: bulk unsubscribe for YouTube™</li>
+    <li><strong>Short description:</strong> See all your YouTube™ subscriptions on one screen, pick the channels you no longer watch, and unsubscribe from them together.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. Fill in “Store listing”</h2>
+  <h3>Description</h3>
+  <div class="answer"><pre>SubSweep shows all your YouTube™ subscriptions on one screen, so you can pick the channels you no longer watch and unsubscribe from them together.
+
+YouTube usually asks for three clicks to leave one channel. With SubSweep, it's one click to pick a channel, and you confirm once for all of them.
+
+HOW IT WORKS
+1. Click the SubSweep icon. It opens your subscriptions page.
+2. Click "Load my channels".
+3. Click the channels you want to drop. They move to the removal pile.
+4. Check the pile, then confirm. SubSweep unsubscribes from them one by one.
+
+FEATURES
+• Search, sort and filter by channel size
+• Review mode: go through channels one card at a time, with Undo
+• Live progress with a Stop button
+• Light and dark, following your YouTube theme
+
+WHAT KEEPS YOU SAFE
+• Nothing is unsubscribed until you confirm
+• A list of the channels you picked is saved to your computer first
+• If YouTube's confirmation names a different channel, SubSweep skips it
+
+PLEASE KNOW
+• YouTube must be set to English.
+• Long runs may pause. YouTube can stop responding after a number of removals. Wait a few minutes, then click "Try again".
+• SubSweep clicks YouTube's own buttons for you. YouTube's terms restrict automated access, so using it is your decision.
+• Subscribing again is manual, and notification settings are not kept.
+
+PRIVACY
+SubSweep reads the channel names, pictures, links, descriptions and subscriber counts on your subscriptions page, only to show them to you and unsubscribe from the ones you pick. It has no server, no accounts and no analytics, and it sends your data nowhere.
+
+Free and open source: https://github.com/nuthanm/SubSweep
+
+SubSweep is an independent project, not affiliated with or endorsed by YouTube or Google. YouTube is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.</pre><button>Copy</button></div>
+  <h3>Category and language</h3>
+  <p>Choose <strong>Tools</strong> as the category and <strong>English</strong> as the language.</p>
+  <h3>Pictures</h3>
+  <p>Upload <code>extension/icons/icon128.png</code> as the store icon, then these screenshots in order, then the two promo tiles.</p>
+  <div class="shots">
+    <figure><img src="screenshot-1-start.png" alt="Start screen"><figcaption>screenshot-1-start.png</figcaption></figure>
+    <figure><img src="screenshot-2-pick.png" alt="Picking channels"><figcaption>screenshot-2-pick.png</figcaption></figure>
+    <figure><img src="screenshot-3-review.png" alt="Review mode"><figcaption>screenshot-3-review.png</figcaption></figure>
+    <figure><img src="screenshot-4-progress.png" alt="Unsubscribing in progress"><figcaption>screenshot-4-progress.png</figcaption></figure>
+    <figure><img src="screenshot-5-paused.png" alt="Paused by YouTube"><figcaption>screenshot-5-paused.png</figcaption></figure>
+    <figure><img src="promo-small-440x280.png" alt="Small promo tile"><figcaption>promo-small-440x280.png</figcaption></figure>
+    <figure><img src="promo-marquee-1400x560.png" alt="Marquee promo tile"><figcaption>promo-marquee-1400x560.png</figcaption></figure>
+    <figure><img src="../extension/icons/icon128.png" alt="Store icon" style="border:0"><figcaption>icon128.png</figcaption></figure>
+  </div>
+  <h3>Homepage URL</h3>
+  <div class="answer"><pre>https://nuthanm.github.io/SubSweep/</pre><button>Copy</button></div>
+  <h3>Support URL</h3>
+  <div class="answer"><pre>https://github.com/nuthanm/SubSweep/issues</pre><button>Copy</button></div>
+  <p>Leave <strong>Official URL</strong> empty and <strong>Mature content</strong> off.</p>
+  <figure class="google"><img src="https://developer.chrome.com/static/docs/webstore/cws-dashboard-listing/image/screenshot-the-chrome-we-ab170d5896f17.png" alt="Store listing tab in the Developer Dashboard"><figcaption>The Store listing tab. Google’s guides: <a href="https://developer.chrome.com/docs/webstore/cws-dashboard-listing">listing fields</a>, <a href="https://developer.chrome.com/docs/webstore/images">picture rules</a>, <a href="https://developer.chrome.com/docs/webstore/branding">using Google names</a>.</figcaption></figure>
+</section>
+
+<section>
+  <h2>4. Fill in “Privacy”</h2>
+  <h3>Single purpose description</h3>
+  <div class="answer"><pre>SubSweep has one purpose: to help people unsubscribe from many YouTube channels at once. It lists the channels on the user's own YouTube subscriptions page, lets the user pick the ones to leave, and, after the user confirms, unsubscribes from those channels using YouTube's own buttons.</pre><button>Copy</button></div>
+  <h3>Host permission justification</h3>
+  <p>SubSweep asks for no special permissions. You may be asked why it runs on youtube.com:</p>
+  <div class="answer"><pre>SubSweep runs only on https://www.youtube.com/*. It needs this to read the channel list on the user's subscriptions page (youtube.com/feed/channels), show its dashboard there, and click YouTube's own unsubscribe buttons for the channels the user picked and confirmed. YouTube changes pages without reloading, so the script must already be present when the user reaches the subscriptions page. It does nothing on other YouTube pages.</pre><button>Copy</button></div>
+  <h3>Remote code</h3>
+  <p>If it asks, choose <strong>No</strong>. All the code is inside the package.</p>
+  <h3>Data usage</h3>
+  <p>Tick <strong>Website content</strong> only. Google wants data disclosed even when it stays on the person’s computer, and SubSweep reads the channel list. Then tick <strong>all three</strong> certifications. All three are true for SubSweep.</p>
+  <figure class="google"><img src="https://developer.chrome.com/static/docs/webstore/cws-dashboard-privacy/image/screenshot-data-certifi-1955439870c37.png" alt="Data usage checkboxes in the Privacy tab"><figcaption>The data usage checkboxes. Google’s guides: <a href="https://developer.chrome.com/docs/webstore/cws-dashboard-privacy">privacy fields</a>, <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">user data questions</a>.</figcaption></figure>
+  <h3>Privacy policy URL</h3>
+  <div class="answer"><pre>https://nuthanm.github.io/SubSweep/privacy.html</pre><button>Copy</button></div>
+</section>
+
+<section>
+  <h2>5. Fill in “Distribution”</h2>
+  <ul>
+    <li><strong>Payment:</strong> free.</li>
+    <li><strong>Visibility:</strong> Public. Choose Unlisted if you only want people with the link to install it. Both get the same review.</li>
+    <li><strong>Regions:</strong> All regions.</li>
+  </ul>
+  <figure class="google"><img src="https://developer.chrome.com/static/docs/webstore/cws-dashboard-distribution/image/screenshot-the-chrome-we-25686d43720a5.png" alt="Distribution page with visibility and regions"><figcaption>The Distribution tab. <a href="https://developer.chrome.com/docs/webstore/cws-dashboard-distribution">Google’s guide</a>.</figcaption></figure>
+</section>
+
+<section>
+  <h2>6. Add “Test instructions”</h2>
+  <p>This is optional, but it helps the reviewer. Leave the username and password empty.</p>
+  <div class="answer"><pre>No special account is needed. Any YouTube account with a few subscriptions works.
+1. Sign in to YouTube and set its language to English.
+2. Click the SubSweep icon. It opens youtube.com/feed/channels with the SubSweep screen.
+3. Click "Load my channels".
+4. Click one channel to pick it.
+5. Click "Unsubscribe from 1 channel", then "Yes, unsubscribe". A CSV list is saved first, then SubSweep unsubscribes from that channel.</pre><button>Copy</button></div>
+</section>
+
+<section>
+  <h2>7. Submit for review</h2>
+  <ol>
+    <li>Click <strong>Submit for review</strong> and confirm.</li>
+    <li>Keep the automatic publishing box ticked to go live as soon as it’s approved.</li>
+    <li>Watch your email. Most reviews take a few days, but some take a few weeks. After three weeks, contact <a href="https://support.google.com/chrome_webstore/contact/one_stop_support">developer support</a>.</li>
+  </ol>
+  <figure class="google"><img src="https://developer.chrome.com/static/docs/webstore/publish/image/screenshot-the-chrome-we-a71875bd5198b.png" alt="Confirm submission dialog"><figcaption>The confirmation box. Google’s guides: <a href="https://developer.chrome.com/docs/webstore/publish">publishing</a>, <a href="https://developer.chrome.com/docs/webstore/review-process">the review</a>.</figcaption></figure>
+</section>
+
+<section>
+  <h2>8. After it’s approved</h2>
+  <ul>
+    <li>Change the website and README install steps to the store link.</li>
+    <li>For each update, raise the version number, run <code>npm run store</code>, and upload the new ZIP. Every update is reviewed too. People who installed from the store then get it automatically.</li>
+    <li>Use the demo below in posts, chats or the README.</li>
+  </ul>
+  <figure><img src="demo.gif" alt="Demo: loading channels, picking four and unsubscribing from them" width="800" height="500"><figcaption>demo.gif, with sample channels on a test page</figcaption></figure>
+  <p><small>Dashboard pictures are loaded from Google’s documentation, © Google, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The real form may look slightly different.</small></p>
+</section>
+</main>
+<script>
+for (const button of document.querySelectorAll(".answer button")) {
+  button.addEventListener("click", async () => {
+    const text = button.previousElementSibling;
+    try { await navigator.clipboard.writeText(text.textContent); button.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(text); button.textContent = document.execCommand("copy") ? "Copied" : "Selected: press Ctrl+C"; }
+    setTimeout(() => { button.textContent = "Copy"; }, 1800);
+  });
+}
+</script>
+</body>
+</html>
