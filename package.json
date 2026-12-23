@@ -1,0 +1,13 @@
+{
+  "name": "subsweep",
+  "version": "1.0.1",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node tests/server.js",
+    "sync": "node scripts/sync.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

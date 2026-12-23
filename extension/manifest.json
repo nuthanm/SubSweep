@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "SubSweep: bulk unsubscribe for YouTube",
+  "version": "1.0.1",
+  "description": "See all your YouTube subscriptions on one screen, pick the channels you no longer watch, and unsubscribe from them together.",
+  "action": {
+    "default_title": "Open SubSweep"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "field.js",
+        "content.js"
+      ],
+      "css": [
+        "field.css",
+        "panel.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "short_name": "SubSweep",
+  "homepage_url": "https://nuthanm.github.io/SubSweep/",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

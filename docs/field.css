@@ -1,0 +1,11 @@
+/* Drifting channel tiles. Shared by the extension's start screen and the website. */
+.ss-field { position:absolute; inset:0; overflow:hidden; }
+.ss-tile { position:absolute; left:0; top:0; width:124px; height:132px; margin:-66px 0 0 -62px; padding:14px 8px 10px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:7px;
+  background:var(--ss-tile,#fff); color:var(--ss-ink,#17140a); border-radius:20px; box-shadow:0 5px 0 var(--ss-edge,#0000001f); font:600 12px/1.2 Roboto,Arial,sans-serif; text-align:center; user-select:none; will-change:transform; }
+.ss-tile > span:nth-child(2) { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ss-face { position:relative; flex:none; width:58px; height:58px; border-radius:50%; overflow:hidden; display:grid; place-items:center; color:#fff; font-size:24px; font-weight:700; background:hsl(var(--ss-hue) 45% 38%); }
+.ss-face img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ss-sub { font-weight:500; font-size:10.5px; padding:4px 9px; border-radius:20px; background:var(--ss-pill,#0000000f); }
+.ss-field.ss-live .ss-tile { cursor:pointer; }
+.ss-tile.ss-swept { background:#b8122f; color:#fff; box-shadow:none; }
+.ss-swept .ss-sub { background:#ffffff33; }

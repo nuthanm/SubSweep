@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mock subscriptions</title><link rel="stylesheet" href="/field.css"><link rel="stylesheet" href="/panel.css">
+<style>body{font-family:Arial;margin:20px}ytd-channel-renderer{display:flex;justify-content:space-between;width:55%;padding:22px;border-bottom:1px solid #ddd}
+ytd-continuation-item-renderer{display:block;height:40px}ytd-popup-container>*{position:fixed;top:30%;left:20%;background:#fff;border:1px solid;padding:20px}ytd-channel-renderer{gap:12px;font-size:13px}html[dark] body{background:#0f0f0f;color:#eee}</style></head>
+<body><h1>Mock page, not YouTube</h1><main></main><ytd-continuation-item-renderer>Loading</ytd-continuation-item-renderer><ytd-popup-container></ytd-popup-container>
+<script src="/art.js"></script><script>
+if(location.search.includes('dark'))document.documentElement.setAttribute('dark','');
+// Channel 3: button does nothing. Channel 5: dialog names the wrong channel. Even: menu first. Odd: dialog directly.
+const main=document.querySelector('main'),pop=document.querySelector('ytd-popup-container'),more=document.querySelector('ytd-continuation-item-renderer');
+const nameOf=SubSweepArt.name,pic=SubSweepArt.avatar;const TOTAL=45;let n=0;window.unsubscribed=[];const q=new URLSearchParams(location.search),allBroken=q.has('broken');
+// ?limit: YouTube stops answering after two removals until limitLifted is set.
+const limited=()=>q.has('limit')&&unsubscribed.length>=2&&!window.limitLifted;
+function dialog(i,row){pop.innerHTML=`<yt-confirm-dialog-renderer><p>Unsubscribe from ${i===5?'Someone Else':nameOf(i)}?</p><button>Cancel</button><button>Unsubscribe</button></yt-confirm-dialog-renderer>`;
+ const [c,u]=pop.querySelectorAll('button');c.onclick=()=>pop.innerHTML='';u.onclick=()=>{pop.innerHTML='';setTimeout(()=>{row.querySelector('button').textContent='Subscribe';unsubscribed.push(i)},300)}}
+function add(){for(let k=0;k<15&&n<TOTAL;k++){const i=++n,row=document.createElement('ytd-channel-renderer');
+ row.innerHTML=`<a id="main-link" href="/@channel${i}"><ytd-channel-name>${i%4?`<span id="avatar"><img width="40" src="${pic(i)}"></span>`:""}<span id="text"> ${nameOf(i)} </span></ytd-channel-name></a><span>${(i*37)%(i%2?400:90)+1}.${i%10}${i%7?'K':'M'} subscribers</span><span id="description">New videos every week about ${nameOf(i).toLowerCase()}, with projects, interviews and viewer questions.</span><div id="buttons"><button>Subscribed</button></div>`;
+ row.querySelector('button').onclick=e=>{e.stopPropagation();if(e.target.textContent==='Subscribe')return window.resubscribed=true;if(i===3||allBroken||limited())return;
+  setTimeout(()=>{if(i%2)return dialog(i,row);pop.innerHTML='<tp-yt-iron-dropdown><tp-yt-paper-item>All</tp-yt-paper-item><br><tp-yt-paper-item>Unsubscribe</tp-yt-paper-item></tp-yt-iron-dropdown>';
+  pop.querySelectorAll('tp-yt-paper-item')[1].onclick=()=>{pop.innerHTML='';setTimeout(()=>dialog(i,row),200)}},200)};
+ main.append(row)}if(n>=TOTAL)more.remove()}
+add();let busy=false;addEventListener('scroll',()=>{if(busy||n>=TOTAL||innerHeight+scrollY<document.documentElement.scrollHeight-50)return;busy=true;setTimeout(()=>{add();busy=false},500)});
+</script><script src="/field.js"></script><script src="/content.js"></script></body></html>
